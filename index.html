@@ -35,6 +35,9 @@ h1{font-size:27px}
 .next-step{display:inline-block;margin-top:0;opacity:.45;cursor:not-allowed}
 .next-step.ready{display:inline-block;opacity:1;cursor:pointer}
 .lesson-menu{display:grid;gap:12px}.lesson-menu .btn{background:#e4f1ff;color:#155b9b;border:1px solid #9fc9f2;border-left:6px solid #2f80ed;box-shadow:0 3px 10px #2f80ed18;padding:16px 18px;text-align:left}.lesson-menu .btn:nth-child(2){background:#e7f6ee;color:#176b45;border-color:#a9ddbf;border-left-color:#36a269}.lesson-menu .btn:nth-child(3){background:#fff0df;color:#89500e;border-color:#f0c995;border-left-color:#e49a36}.lesson-menu .btn:disabled{opacity:.55}.lesson-menu .btn:not(:disabled):hover{filter:brightness(.97)}.lesson-menu small{display:block;margin-top:4px;color:inherit;opacity:.78}.app{padding-bottom:90px}.activity-img{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:16px;margin:14px auto;background:#fff}.activity-img + *{margin-top:10px}
+/* Thông tin học sinh đã xác thực: vị trí cố định, nằm ngoài vùng nội dung */
+.student-identity-fixed{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:25;display:flex;gap:14px;align-items:center;max-width:calc(100% - 170px);padding:8px 14px;border:1px solid #cfe2f5;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 5px 18px #17324d18;font-size:13px;color:#244a68;white-space:nowrap}
+@media(max-width:650px){.student-identity-fixed{top:8px;left:8px;transform:none;max-width:calc(100% - 150px);gap:8px;padding:7px 10px;font-size:11px}}
 /* Teacher dashboard: clean basic administration style */
 #teacherPanel{background:#f7f8fa!important;color:#202938;font-family:Arial,"Helvetica Neue",sans-serif}
 #teacherPanel .titlebar{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:none}
@@ -42,6 +45,22 @@ h1{font-size:27px}
 #teacherPanel .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:none;padding:16px}
 #teacherPanel h2,#teacherPanel h3{color:#202938;letter-spacing:0}
 #teacherPanel .muted{color:#667085}
+#teacherPanel>div{max-width:1280px!important}
+#teacherPanel .titlebar{position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #1018280c}
+#teacherPanel .panel{padding:22px;margin:16px 0;border-radius:16px}
+#teacherPanel h2{font-size:24px;font-weight:750}
+#teacherPanel h3{font-size:18px;font-weight:700;margin-bottom:12px}
+#teacherPanel .btn{border-radius:10px;min-height:42px;padding:10px 15px;font-size:14px}
+#teacherPanel input,#teacherPanel select,#teacherPanel textarea{border-radius:10px;border:1px solid #d0d5dd;padding:11px 13px}
+#teacherPanel .grid2{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#teacherPanel .card{border-radius:14px;box-shadow:0 2px 8px #10182808}
+#teacherPanel .teacher-section-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#teacherPanel .teacher-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+#teacherPanel .teacher-code-list{margin-top:14px;display:grid;gap:8px}
+#teacherPanel .teacher-code-row{display:grid;grid-template-columns:minmax(180px,1fr) 100px 110px 90px;gap:10px;align-items:center;background:#f9fafb;border:1px solid #eaecf0;border-radius:11px;padding:11px 13px;font-size:14px}
+#teacherPanel .teacher-code-row code{font-weight:800;letter-spacing:1px;color:#175cd3;background:#eff8ff;padding:5px 8px;border-radius:7px}
+@media(max-width:650px){#teacherPanel .teacher-code-row{grid-template-columns:1fr 1fr}#teacherPanel .teacher-code-row .code-name{grid-column:1/-1}}
+
 #teacherPanel input,#teacherPanel select{border:1px solid #d0d5dd;border-radius:9px;padding:11px 12px;background:#fff;color:#202938;max-width:100%}
 #teacherPanel .btn{border-radius:9px;box-shadow:none;font-weight:600}
 #teacherPanel .question{border:1px solid #eaecf0;border-radius:12px;box-shadow:none;padding:14px;margin:10px 0}
@@ -50,6 +69,57 @@ h1{font-size:27px}
 #teacherPanel .lesson-menu small{display:block;font-weight:400;opacity:.8;margin-top:5px}
 #teacherPanel details{background:#fafafa;border:1px solid #eaecf0;border-radius:9px;padding:10px}
 #teacherPanel button:focus-visible,#teacherPanel input:focus-visible,#teacherPanel select:focus-visible{outline:3px solid #b2ccff;outline-offset:2px}
+
+/* Admin layout inspired by Demo_LTW: fixed category sidebar + workspace */
+#teacherPanel{padding:0!important;background:#f3f6fa!important}
+#teacherPanel>.admin-shell{max-width:none!important;margin:0!important;min-height:100vh;display:flex;flex-direction:column}
+#teacherPanel .admin-topbar{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 26px;background:#fff;border-bottom:1px solid #e4e9f0;position:sticky;top:0;z-index:20}
+#teacherPanel .admin-brand{display:flex;align-items:center;gap:12px;font-weight:800;color:#183b63;font-size:18px}
+#teacherPanel .admin-brand-mark{width:38px;height:38px;border-radius:11px;background:#e8f1ff;color:#2463a6;display:grid;place-items:center;font-size:20px}
+#teacherPanel .admin-top-actions{display:flex;align-items:center;gap:10px}
+#teacherPanel .admin-top-actions .btn{margin:0}
+#teacherPanel .admin-body{display:grid;grid-template-columns:250px minmax(0,1fr);flex:1;min-height:calc(100vh - 68px)}
+#teacherPanel .admin-sidebar{background:#173b63;color:#eaf2fb;padding:22px 14px;display:flex;flex-direction:column;gap:7px}
+#teacherPanel .admin-sidebar-label{font-size:11px;font-weight:800;letter-spacing:1.1px;color:#9fb8d2;padding:8px 12px 10px}
+#teacherPanel .admin-nav-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:9px;padding:12px 13px;background:transparent;color:#dce8f5;text-align:left;font-size:14px;font-weight:600;cursor:pointer;min-height:45px}
+#teacherPanel .admin-nav-btn .nav-ico{width:22px;text-align:center;font-size:17px}
+#teacherPanel .admin-nav-btn:hover{background:#244d78}
+#teacherPanel .admin-nav-btn.active{background:#fff;color:#1d5790;box-shadow:0 3px 10px #102b471f}
+#teacherPanel .admin-sidebar-foot{margin-top:auto;padding:14px 12px;border-top:1px solid #ffffff26;color:#b9cde1;font-size:12px;line-height:1.5}
+#teacherPanel .admin-workspace{min-width:0;padding:24px 28px 40px}
+#teacherPanel .admin-page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+#teacherPanel .admin-page-heading h2{font-size:25px;margin:0 0 4px;color:#173b63}
+#teacherPanel .admin-page-heading p{margin:0;color:#718096;font-size:13px}
+#teacherPanel .admin-workspace .panel{border:1px solid #e5eaf0;border-radius:13px;box-shadow:0 3px 12px #1b36500a;background:#fff;padding:20px;margin:0 0 16px}
+#teacherPanel .admin-workspace .card{border:1px solid #e6ebf1;border-radius:12px;background:#fff}
+#teacherPanel .admin-kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+#teacherPanel .admin-kpi{background:#fff;border:1px solid #e5eaf0;border-radius:13px;padding:17px;box-shadow:0 3px 12px #1b36500a}
+#teacherPanel .admin-kpi span{display:block;color:#718096;font-size:13px}
+#teacherPanel .admin-kpi strong{display:block;font-size:26px;color:#1d5790;margin-top:6px}
+#teacherPanel .admin-welcome{padding:22px!important;background:linear-gradient(115deg,#fff,#f4f8ff)!important}
+#teacherPanel .admin-welcome h3{font-size:20px;margin:0 0 6px}
+#teacherPanel .admin-welcome p{margin:0;color:#687b90}
+#teacherPanel .admin-content-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#teacherPanel .admin-content-title h3{margin:0}
+#teacherPanel #teacherCodeManagement,#teacherPanel #teacherLessonView{margin-top:0}
+#teacherPanel .admin-intro-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#teacherPanel .admin-intro-list>div{padding:16px;border:1px solid #e5eaf0;border-radius:11px;background:#fff}
+#teacherPanel .admin-intro-list b{display:block;color:#1d5790;margin-bottom:5px}
+#teacherPanel .admin-empty-hint{padding:16px;border:1px dashed #c9d5e2;border-radius:11px;color:#718096;background:#fbfcfe}
+@media(max-width:850px){#teacherPanel .admin-body{grid-template-columns:210px minmax(0,1fr)}#teacherPanel .admin-workspace{padding:18px}}
+@media(max-width:650px){#teacherPanel .admin-topbar{height:auto;min-height:62px;padding:10px 12px;flex-wrap:wrap}#teacherPanel .admin-brand{font-size:15px}#teacherPanel .admin-body{display:block}#teacherPanel .admin-sidebar{padding:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#teacherPanel .admin-sidebar-label,#teacherPanel .admin-sidebar-foot{display:none}#teacherPanel .admin-nav-btn{padding:9px 7px;min-height:42px;font-size:12px;gap:6px}#teacherPanel .admin-nav-btn .nav-ico{width:18px}#teacherPanel .admin-workspace{padding:14px 11px 30px}#teacherPanel .admin-page-heading h2{font-size:21px}#teacherPanel .admin-kpi-grid{grid-template-columns:1fr}#teacherPanel .admin-intro-list{grid-template-columns:1fr}}
+
+#teacherPanel .admin-analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#teacherPanel .admin-chart-card{min-width:0;border:1px solid #e5eaf0;border-radius:13px;padding:16px;background:#fff}
+#teacherPanel .admin-chart-card h3{font-size:15px;margin:0 0 10px;color:#173b63}
+#teacherPanel .admin-chart{min-height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#teacherPanel .admin-chart svg{width:100%;height:auto;max-height:250px;display:block}
+#teacherPanel .admin-chart-empty{padding:25px 12px;text-align:center;color:#718096;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;width:100%;font-size:13px}
+#teacherPanel .admin-roster-table{width:100%;border-collapse:collapse;font-size:14px}
+#teacherPanel .admin-roster-table th,#teacherPanel .admin-roster-table td{padding:11px 12px;border-bottom:1px solid #edf0f4;text-align:left}
+#teacherPanel .admin-roster-table th{background:#f8fafc;color:#475467;font-weight:700}
+#teacherPanel .admin-roster-wrap{overflow:auto;border:1px solid #e5eaf0;border-radius:11px}
+@media(max-width:750px){#teacherPanel .admin-analytics-grid{grid-template-columns:1fr}#teacherPanel .admin-roster-table{min-width:560px}}
 </style></head><body><main class="app">
 <nav aria-label="Điều hướng chính" class="stage-nav">
 <button class="stage-btn" id="stageHome" onclick="stageGo(1)"><span class="stage-icon">🏠</span><span>Trang chủ</span></button>
@@ -57,7 +127,7 @@ h1{font-size:27px}
 <button class="stage-btn" id="stageReview" onclick="stageGo(24)"><span class="stage-icon">📝</span><span>Ôn tập</span></button>
 <button class="stage-btn" id="stageExpand" onclick="stageGo(25)"><span class="stage-icon">🌱</span><span>Mở rộng</span></button>
 </nav>
-<section class="screen active" id="s1"><div class="hero"><img alt="Vật dẫn nhiệt tốt, vật dẫn nhiệt kém" src="home.jpg"/><div class="hero-body"><div class="eyebrow">MÔN: KHOA HỌC LỚP 4</div><h1>Tích hợp dạy học STEM</h1><span class="pill">🔎 Khám phá nhiệt và vật liệu</span></div></div><div class="namebox"><label for="studentName">👤 Tên học sinh</label><input id="studentName" name="studentName" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Nhập tên hoặc mã học sinh"/><label for="studentClass" style="display:block;font-weight:700;margin:12px 0 6px">🏫 Lớp</label><input id="studentClass" name="studentClass" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Ví dụ: 4A1"/></div><button class="btn" onclick="start()">Bắt đầu ›</button></section>
+<section class="screen active" id="s1"><div class="hero"><img alt="Vật dẫn nhiệt tốt, vật dẫn nhiệt kém" src="home.jpg"/><div class="hero-body"><div class="eyebrow">MÔN: KHOA HỌC LỚP 4</div><h1>Tích hợp dạy học STEM</h1><span class="pill">🔎 Khám phá nhiệt và vật liệu</span></div></div><div class="namebox"><label for="studentCodeInput">🔐 Mã học sinh</label><input id="studentCodeInput" name="studentCodeInput" maxlength="6" minlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Nhập mã gồm 6 ký tự (ví dụ: 123ABC)"/><p class="muted" style="margin:8px 0 0;font-size:13px">Nhập mã do giáo viên cung cấp để bắt đầu hoặc tiếp tục bài học.</p></div><button class="btn" onclick="start()">Xác nhận và bắt đầu ›</button><div id="studentIdentityBadge" class="student-identity-fixed" style="display:none" aria-live="polite"><span>👤 <b id="studentIdentityName"></b></span><span>🏫 <b id="studentIdentityClass"></b></span></div></section>
 
 <section class="screen" id="s22"><div class="titlebar"><div><div class="student">KHU VỰC HỌC TẬP</div><h2>📚 Học tập</h2></div></div><div class="panel"><h3>Các bài học</h3><p class="muted">Chọn bài học để bắt đầu khám phá kiến thức.</p><button class="btn" onclick="openLessonMenu()" style="width:100%;text-align:left">📘 Bài 1 – Vật dẫn nhiệt tốt, vật dẫn nhiệt kém　›</button></div></section>
 <section class="screen" id="s23"><div class="titlebar"><div><div class="student">HỌC TẬP · BÀI 1</div><h2>📘 Bài 1 – Vật dẫn nhiệt tốt, vật dẫn nhiệt kém</h2></div></div><div class="panel"><p>Em học theo đúng trình tự 3 bước dưới đây. Mỗi bước sẽ mở phần tiếp theo sau khi em hoàn thành nội dung trước đó.</p><div class="lesson-menu"><button class="btn" id="lessonChallenge" onclick="openLessonStage(2)" style="width:100%;text-align:left">① 🎯 Thử thách <small class="muted" id="challengeStatus">Bắt đầu bài học</small></button><button class="btn" id="lessonExplore" onclick="openLessonStage(6)" style="width:100%;text-align:left">② 🔎 Khám phá <small class="muted" id="exploreStatus">Mở sau khi hoàn thành Thử thách</small></button><button class="btn" id="lessonIdea" onclick="openLessonStage(18)" style="width:100%;text-align:left">③ 💡 Ý tưởng <small class="muted" id="ideaStatus">Mở sau khi hoàn thành Khám phá</small></button></div></div></section>
@@ -78,22 +148,55 @@ h1{font-size:27px}
 <section class="screen" id="s17"><div class="titlebar"><div><div class="student" id="b17"></div><h2>Nhiệm vụ 3 – Thử tài kết hợp vật liệu</h2></div><span class="counter">2/2</span></div><div class="question"><p><b>Để giúp chai nước nóng/lạnh giữ nhiệt lâu hơn, em cần sử dụng vật liệu nào sau đây để làm hộp giữ nhiệt?</b></p><label class="option"><input name="t3q" type="radio" value="A"/> 1. Sử dụng vỏ bìa carton.</label><label class="option"><input name="t3q" type="radio" value="B"/> 2. Sử dụng nhiều lớp giấy bạc quấn xung quanh hộp.</label><label class="option"><input name="t3q" type="radio" value="C"/> 3. Kết hợp vỏ ngoài, lớp xốp hoặc bông ở giữa và giấy bạc làm lớp lót bên trong.</label><div class="feedback" id="t3fb"></div></div><div class="success" id="t3conclusion" style="display:none;margin-top:12px"><p>Một chiếc túi/hộp giữ nhiệt tốt cần có: khoang chứa vừa vặn, nắp đóng mở, lớp cản nhiệt dày dặn và bộ khung chắc chắn.</p><p>Hiệu quả giữ ấm sẽ phụ thuộc hoàn toàn vào cách em chọn vật liệu nào, sắp xếp bao nhiêu lớp và bọc kín ra sao.</p><p>🚀 Em đã sẵn sàng lên ý tưởng thiết kế chiếc hộp giữ nhiệt của riêng mình chưa? Bấm <b>"Tiếp tục"</b> để bắt đầu vẽ bản thiết kế nhé!</p></div><button class="btn continue-btn" id="t3next" onclick="quiz('t3q','C','t3fb',18)">Kiểm tra đáp án ›</button></section>
 <section class="screen" id="s18"><div class="titlebar"><div><div class="student" id="b18"></div><h2>💡 Ý tưởng – Lựa chọn và hoàn thiện giải pháp</h2></div><span class="counter">1/1</span></div><div class="panel"><h3>Thử thách STEM</h3><p>Đề xuất một <b>túi/hộp giữ nhiệt mini</b> bao quanh chai mẫu, giúp nước trong chai nguội chậm hơn.</p><ul><li>Đựng vừa chai mẫu.</li><li>Có lớp vật liệu dẫn nhiệt kém.</li><li>Có giấy bạc làm lớp lót.</li><li>Có thể đóng – mở và lấy chai ra dễ dàng.</li><li>Tương đối chắc chắn, an toàn, không có cạnh sắc.</li></ul></div><div class="idea-card idea"><h3>1. Chọn vật liệu</h3><label>Vỏ ngoài</label><div class="choices"><label class="option"><input name="outer" type="radio" value="Bìa carton"/> Bìa carton</label><label class="option"><input name="outer" type="radio" value="Vải dày"/> Vải dày</label><label class="option"><input name="outer" type="radio" value="Hộp nhựa tái sử dụng"/> Hộp nhựa tái sử dụng</label><label class="option"><input name="outer" type="radio" value="Vật liệu khác"/> Vật liệu khác</label></div><label>Lớp giữ nhiệt chính</label><div class="choices"><label class="option"><input name="insul" type="radio" value="Xốp hơi"/> Xốp hơi</label><label class="option"><input name="insul" type="radio" value="Bông"/> Bông</label><label class="option"><input name="insul" type="radio" value="Vải vụn hoặc len"/> Vải vụn hoặc len</label><label class="option"><input name="insul" type="radio" value="Giấy báo vò"/> Giấy báo vò</label></div><p><b>Lớp lót bên trong:</b> Giấy bạc</p><label>Cách đóng – mở</label><div class="choices"><label class="option"><input name="close" type="radio" value="Băng dính"/> Băng dính</label><label class="option"><input name="close" type="radio" value="Dây thun"/> Dây thun</label><label class="option"><input name="close" type="radio" value="Dây buộc"/> Dây buộc</label><label class="option"><input name="close" type="radio" value="Miếng dán"/> Miếng dán</label></div></div><div class="idea-card idea"><h3>2. Hoàn thiện ý tưởng</h3><label>Sản phẩm</label><input readonly="" value="Túi/Hộp giữ nhiệt mini"/><label>Em chọn cách làm này vì:</label><textarea id="reason" placeholder="Viết 1–2 câu giải thích..." rows="4"></textarea><div class="warning">Gợi ý: Em có thể giải thích rằng lớp giữ nhiệt dùng vật liệu dẫn nhiệt kém để làm chậm nhiệt truyền ra ngoài.</div></div><button class="btn continue-btn" onclick="finishIdea()">Ghi nhận ý tưởng ›</button></section>
 <section class="screen" id="s21"><div class="titlebar"><div><div class="student" id="b21"></div><h2>🎉 Hoàn thành</h2></div><span class="counter">XONG</span></div><div class="success"><h3>Em đã hoàn thành bài học trước giờ lên lớp!</h3><p>Trên lớp, các thành viên sẽ chia sẻ ý tưởng, lựa chọn hoặc kết hợp thành bản thiết kế chung, sau đó chế tạo, thử nghiệm và cải tiến sản phẩm.</p></div><div class="summary"><p><b>Học sinh:</b> <span id="finalName"></span></p><p><b>Lớp:</b> <span id="finalClass"></span></p><p><b>Vật liệu vỏ ngoài:</b> <span id="finalOuter"></span></p><p><b>Lớp giữ nhiệt:</b> <span id="finalInsul"></span></p><p><b>Lớp lót:</b> Giấy bạc</p><p><b>Cách đóng – mở:</b> <span id="finalClose"></span></p><p><b>Lí do:</b> <span id="finalReason"></span></p></div><button class="btn secondary" onclick="go(1)">Về trang chủ</button> <button class="btn" onclick="beginRedo()">Làm lại bài</button></section>
-<section id="teacherPanel" style="display:none;position:fixed;inset:0;z-index:100;background:#f5f9fd;overflow:auto;padding:16px">
- <div style="max-width:1100px;margin:auto">
-  <div class="titlebar"><div><h2>Quản lý học tập</h2><div class="muted" id="teacherStatus">Đăng nhập để xem dữ liệu học sinh</div></div><button class="btn secondary" style="margin:0" onclick="closeTeacherPanel()">Đóng</button></div>
-  <div id="teacherLogin" class="panel"><h3>Khu vực giáo viên</h3><label>Email giáo viên</label><input id="teacherEmail" type="email" autocomplete="username" placeholder="Email đã đăng ký trong Firebase"/><label style="display:block;margin-top:10px">Mật khẩu</label><input id="teacherPassword" type="password" autocomplete="current-password" placeholder="Mật khẩu"/><button class="btn" onclick="teacherLoginNow()">Đăng nhập</button><div id="teacherLoginMsg" class="feedback"></div></div>
+<section id="teacherPanel" style="display:none;position:fixed;inset:0;z-index:100;background:#f5f9fd;overflow:auto">
+ <div class="admin-shell">
+  <div class="admin-topbar"><div class="admin-brand"><span class="admin-brand-mark">▦</span><span>Hệ thống quản lý kết quả học tập</span></div><div class="admin-top-actions"><span class="muted" id="teacherStatus">Đăng nhập để xem dữ liệu học sinh</span><button class="btn secondary" style="margin:0" onclick="closeTeacherPanel()">Đóng</button></div></div>
+  <div id="teacherLogin" class="panel" style="max-width:460px;margin:48px auto;padding:28px"><h3>Khu vực giáo viên</h3><p class="muted">Đăng nhập để quản lý học sinh và theo dõi kết quả học tập.</p><label>Email giáo viên</label><input id="teacherEmail" type="email" autocomplete="username" placeholder="Email đã đăng ký trong Firebase"/><label style="display:block;margin-top:10px">Mật khẩu</label><input id="teacherPassword" type="password" autocomplete="current-password" placeholder="Mật khẩu"/><button class="btn" onclick="teacherLoginNow()">Đăng nhập</button><div id="teacherLoginMsg" class="feedback"></div></div>
   <div id="teacherDashboard" style="display:none">
-   <div class="panel"><button class="btn" onclick="loadTeacherData()">↻ Làm mới dữ liệu</button> <button class="btn secondary" onclick="teacherLogout()">Đăng xuất</button>
-    <h3 style="margin-top:18px">Danh sách bài học</h3>
-    <div class="lesson-menu"><button class="btn" type="button" onclick="selectTeacherLesson(1)">Bài 1 – Vật dẫn nhiệt tốt, vật dẫn nhiệt kém <small>Quản lý học sinh và thống kê Bài 1</small></button><button class="btn" type="button" disabled style="opacity:.5">Bài 2 <small>Sẽ được bổ sung khi có nội dung bài học</small></button></div>
-   </div>
-   <div id="teacherLessonView" style="display:none">
-    <div class="panel"><h3 id="teacherLessonTitle">Bài 1</h3><div class="grid2"><div class="card"><div class="muted">Học sinh tham gia bài này</div><h2 id="lessonStudentCount">0</h2></div><div class="card"><div class="muted">Lượt tham gia bài này</div><h2 id="lessonAttemptCount">0</h2></div><div class="card"><div class="muted">Tỷ lệ trả lời đúng</div><h2 id="lessonCorrectRate">0%</h2><div class="muted" id="lessonCorrectSummary">Chưa có câu trả lời</div></div></div>
-     <h3>Tìm kiếm và lọc học sinh</h3><input id="teacherSearch" type="text" placeholder="Tìm theo tên học sinh..." oninput="renderTeacherStudentList()"/><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><label for="teacherClassFilter">Lọc theo lớp</label><select id="teacherClassFilter" onchange="renderTeacherStudentList()" style="padding:11px;border:1px solid #cbd8e4;border-radius:12px;min-width:160px"><option value="">Tất cả các lớp</option></select><label for="teacherSort">Sắp xếp</label><select id="teacherSort" onchange="renderTeacherStudentList()" style="padding:11px;border:1px solid #cbd8e4;border-radius:12px"><option value="az">Tên A–Z</option><option value="za">Tên Z–A</option></select></div>
-     <h3 style="margin-top:20px">Danh sách học sinh</h3><div id="teacherStudentList"></div>
-    </div>
-    <div class="panel"><h3>Thống kê theo câu hỏi – Bài 1</h3><p class="muted">Chỉ tính các câu hỏi có đáp án đúng/sai trong phần Học tập. Không tính câu dự đoán, tự luận, Ôn tập hoặc Mở rộng.</p><div id="teacherQuestionStats"></div></div>
-    <div class="panel" id="teacherStudentDetail" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 id="teacherDetailName">Chi tiết học sinh</h3><button class="btn secondary" style="margin:0" onclick="closeTeacherStudentDetail()">Quay lại danh sách</button></div><div id="teacherDetailBody"></div></div>
+   <div class="admin-body">
+    <aside class="admin-sidebar" aria-label="Danh mục chính">
+     <div class="admin-sidebar-label">DANH MỤC CHÍNH</div>
+     <button class="admin-nav-btn active" data-admin-tab="overview" onclick="teacherAdminTab('overview')"><span class="nav-ico">▦</span>Tổng quan</button>
+     <button class="admin-nav-btn" data-admin-tab="students" onclick="teacherAdminTab('students')"><span class="nav-ico">♙</span>Quản lý học sinh</button>
+     <button class="admin-nav-btn" data-admin-tab="results" onclick="teacherAdminTab('results')"><span class="nav-ico">▤</span>Kết quả học tập</button>
+     <button class="admin-nav-btn" data-admin-tab="analytics" onclick="teacherAdminTab('analytics')"><span class="nav-ico">▥</span>Phân tích & Báo cáo</button>
+     <button class="admin-nav-btn" data-admin-tab="about" onclick="teacherAdminTab('about')"><span class="nav-ico">ⓘ</span>Giới thiệu hệ thống</button>
+     <button class="admin-nav-btn" data-admin-tab="import" onclick="teacherAdminTab('import')"><span class="nav-ico">⇧</span>Nhập dữ liệu</button>
+     <div class="admin-sidebar-foot">STEM · Khoa học lớp 4<br/>Quản trị và theo dõi học tập</div>
+    </aside>
+    <main class="admin-workspace">
+     <div class="admin-page-heading"><div><h2 id="adminPageTitle">Tổng quan</h2><p id="adminPageSubtitle">Theo dõi tình hình tham gia và tiến độ học tập của học sinh</p></div><div><button class="btn secondary" onclick="loadTeacherData()" style="margin:0">↻ Làm mới</button> <button class="btn secondary" onclick="teacherLogout()" style="margin:0">Đăng xuất</button></div></div>
+     <div id="teacherOverviewPanel">
+      <div class="panel admin-welcome"><h3>Chào mừng đến với hệ thống quản lý học tập</h3><p>Quản lý danh sách học sinh, mã truy cập, tiến trình và kết quả học tập tại một nơi.</p></div>
+      <div class="admin-kpi-grid"><div class="admin-kpi"><span>Học sinh đã có hồ sơ</span><strong id="adminOverviewStudents">0</strong></div><div class="admin-kpi"><span>Tổng lượt tham gia</span><strong id="adminOverviewAttempts">0</strong></div><div class="admin-kpi"><span>Lượt đã hoàn thành</span><strong id="adminOverviewCompleted">0</strong></div></div>
+      <div class="panel"><div class="admin-content-title"><h3>Danh sách bài học</h3></div><div class="lesson-menu"><button class="btn" type="button" onclick="selectTeacherLesson(1);teacherAdminTab('results')">Bài 1 – Vật dẫn nhiệt tốt, vật dẫn nhiệt kém <small>Xem kết quả học tập Bài 1</small></button><button class="btn" type="button" disabled style="opacity:.5">Bài 2 <small>Sẽ được bổ sung khi có nội dung bài học</small></button></div></div>
+     </div>
+     <div id="teacherStudentsPanel" style="display:none">
+     <div class="panel" id="teacherCodeManagement">
+      <div class="teacher-section-heading"><div><h3>Quản lý mã học sinh</h3><p class="muted">Mã gồm đúng 6 ký tự chữ in hoa và số. Mã được lưu dưới dạng mã băm trong Firestore.</p></div><button class="btn secondary" type="button" onclick="loadTeacherCodes()">↻ Tải danh sách mã</button></div>
+      <div id="teacherCodeList" class="teacher-code-list"><p class="muted">Chưa tải danh sách mã.</p></div>
+     </div>
+     <div class="panel"><div class="admin-content-title"><h3>Danh sách hồ sơ học sinh</h3><button class="btn secondary" style="margin:0" type="button" onclick="renderTeacherRosterDirectory()">↻ Làm mới danh sách</button></div><p class="muted">Trang này quản lý hồ sơ và mã truy cập. Kết quả, tiến trình và lịch sử học tập được xem riêng tại mục Kết quả học tập.</p><div id="teacherRosterDirectory"></div></div>
+     </div>
+     <div id="teacherLessonView" style="display:none">
+      <div class="panel" id="teacherStudentResultsPanel"><h3 id="teacherLessonTitle">Bài 1</h3><div class="grid2"><div class="card"><div class="muted">Học sinh tham gia bài này</div><h2 id="lessonStudentCount">0</h2></div><div class="card"><div class="muted">Lượt tham gia bài này</div><h2 id="lessonAttemptCount">0</h2></div><div class="card"><div class="muted">Tỷ lệ trả lời đúng</div><h2 id="lessonCorrectRate">0%</h2><div class="muted" id="lessonCorrectSummary">Chưa có câu trả lời</div></div></div>
+       <h3>Tìm kiếm và lọc học sinh</h3><input id="teacherSearch" type="text" placeholder="Tìm theo tên học sinh..." oninput="renderTeacherStudentList()"/><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><label for="teacherClassFilter">Lọc theo lớp</label><select id="teacherClassFilter" onchange="renderTeacherStudentList()" style="padding:11px;border:1px solid #cbd8e4;border-radius:12px;min-width:160px"><option value="">Tất cả các lớp</option></select><label for="teacherSort">Sắp xếp</label><select id="teacherSort" onchange="renderTeacherStudentList()" style="padding:11px;border:1px solid #cbd8e4;border-radius:12px"><option value="az">Tên A–Z</option><option value="za">Tên Z–A</option></select></div>
+       <h3 style="margin-top:20px">Danh sách học sinh</h3><div id="teacherStudentList"></div>
+      </div>
+      <div class="panel" id="teacherStudentDetail" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 id="teacherDetailName">Chi tiết học sinh</h3><button class="btn secondary" style="margin:0" onclick="closeTeacherStudentDetail()">Quay lại danh sách</button></div><div id="teacherDetailBody"></div></div>
+     </div>
+     <div id="teacherAnalyticsPanel" style="display:none">
+      <div class="panel"><div class="admin-content-title"><h3>Tổng quan phân tích học tập</h3><span class="muted">Dữ liệu tổng hợp từ các lượt học đã lưu</span></div><div class="admin-analytics-grid">
+       <div class="admin-chart-card"><h3>Trạng thái học sinh</h3><div id="chartStudentStatus" class="admin-chart"></div><p class="muted">Phân loại theo lượt học gần nhất của từng học sinh.</p></div>
+       <div class="admin-chart-card"><h3>Tỷ lệ đúng theo câu hỏi</h3><div id="chartQuestionAccuracy" class="admin-chart"></div><p class="muted">Tỷ lệ đúng trên số câu đã có câu trả lời.</p></div>
+       <div class="admin-chart-card"><h3>Số câu đúng và sai</h3><div id="chartCorrectWrong" class="admin-chart"></div><p class="muted">So sánh số câu trả lời đúng và sai của từng câu hỏi.</p></div>
+       <div class="admin-chart-card"><h3>Lượt tham gia theo ngày</h3><div id="chartParticipation" class="admin-chart"></div><p class="muted">Chỉ hiển thị khi dữ liệu lượt học có thời gian ghi nhận hợp lệ.</p></div>
+      </div></div>
+      <div class="panel" id="teacherQuestionStatsPanel"><h3>Phân tích chi tiết từng câu hỏi – Bài 1</h3><p class="muted">Chỉ tính các câu hỏi có đáp án đúng/sai trong phần Học tập. Không tính câu dự đoán, tự luận, Ôn tập hoặc Mở rộng.</p><div id="teacherQuestionStats"></div></div>
+     </div>
+     <div id="teacherImportPanel" style="display:none"><div class="panel"><div class="admin-content-title"><h3>Nhập danh sách học sinh và mã truy cập</h3></div><p class="muted">Dán dữ liệu theo định dạng: Họ tên[TAB]Lớp[TAB]Mã. Mỗi học sinh một dòng, mã gồm đúng 6 ký tự.</p><label for="teacherRosterImport">Danh sách học sinh</label><textarea id="teacherRosterImport" rows="7" placeholder="Nguyễn Văn A&#9;4A&#9;123ABC"></textarea><div class="teacher-actions"><button class="btn" type="button" onclick="importStudentCodes()">Nhập / cập nhật mã học sinh</button><button class="btn secondary" type="button" onclick="generateCodesForRoster()">Tự tạo mã cho danh sách</button></div><div id="teacherCodeMessage" class="feedback" aria-live="polite"></div></div></div>
+     <div class="panel" id="teacherAboutPanel" style="display:none"><h3>Giới thiệu hệ thống</h3><p>Hệ thống hỗ trợ giáo viên quản lý danh sách học sinh, cấp mã truy cập, theo dõi tiến trình và xem kết quả học tập của chương trình STEM – Khoa học lớp 4.</p><div class="admin-intro-list"><div><b>Quản lý học sinh</b><span class="muted">Theo dõi hồ sơ, lớp học và các lượt tham gia.</span></div><div><b>Mã học sinh</b><span class="muted">Mã truy cập riêng gồm 6 ký tự để bắt đầu hoặc tiếp tục bài học.</span></div><div><b>Kết quả học tập</b><span class="muted">Xem tiến trình, câu trả lời và lịch sử từng lượt học.</span></div><div><b>Phân tích và báo cáo</b><span class="muted">Tổng hợp kết quả theo câu hỏi và tình hình tham gia.</span></div></div></div>
+    </main>
    </div>
   </div>
  </div>
@@ -106,18 +209,124 @@ h1{font-size:27px}
 const state={name:'',studentClass:'',completed:new Set(),answers:{},idea:{},layers:{}};let current=1,t1Timer=null,t2Timer=null;let studentStartedThisSession=false;const screens=25;
 // Firebase: điền Web config từ Project settings > General > Your apps.
 const FIREBASE_CONFIG={apiKey:'AIzaSyDTfcxFB7Tkf1P032ZRX-285bLQBlu_NLc',authDomain:'stem-51222.firebaseapp.com',projectId:'stem-51222',storageBucket:'stem-51222.firebasestorage.app',messagingSenderId:'390242564602',appId:'1:390242564602:web:cb9d0d51051f7f31d3cc43',measurementId:'G-X62DKMNS7Z'};
-let fbAuth=null,fbDb=null,fbReady=false,studentUid=null,currentAttemptId=null,cloudSaveQueue=Promise.resolve();let attemptFinished=false;let activeStudentIdentityKey='';function makeStudentIdentityKey(name,studentClass){return normSearch(name)+'|'+normSearch(studentClass)}
+let fbAuth=null,fbDb=null,fbReady=false,studentUid=null,currentAttemptId=null,cloudSaveQueue=Promise.resolve();let attemptFinished=false;let activeStudentIdentityKey='';let studentCodeVerified=false,studentRecordId='',studentCode='';let pendingCloudSync=localStorage.getItem('stemPendingCloudSync')==='1';function makeStudentIdentityKey(name,studentClass){return normSearch(name)+'|'+normSearch(studentClass)}
 function firebaseConfigured(){return FIREBASE_CONFIG.apiKey!=='PASTE_API_KEY'&&FIREBASE_CONFIG.projectId!=='PASTE_PROJECT_ID'}
-function initFirebase(){try{if(!firebaseConfigured()||!window.firebase)return false;if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);fbAuth=firebase.auth();fbDb=firebase.firestore();fbReady=true;activeStudentIdentityKey=localStorage.getItem('stemActiveIdentityKey')||'';fbAuth.onAuthStateChanged(u=>{if(u&&u.isAnonymous){studentUid=u.uid;if(state.name&&state.studentClass&&activeStudentIdentityKey===makeStudentIdentityKey(state.name,state.studentClass))syncCloudProgress()}});if(!fbAuth.currentUser)fbAuth.signInAnonymously().catch(e=>console.warn('Firebase anonymous auth:',e));else if(fbAuth.currentUser.isAnonymous)studentUid=fbAuth.currentUser.uid;return true}catch(e){console.error('Firebase init:',e);return false}}
+function initFirebase(){try{if(!firebaseConfigured()||!window.firebase)return false;if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);fbAuth=firebase.auth();fbDb=firebase.firestore();fbReady=true;activeStudentIdentityKey=localStorage.getItem('stemActiveIdentityKey')||'';fbAuth.onAuthStateChanged(u=>{if(u&&u.isAnonymous&&!studentCodeVerified){studentUid=u.uid}if(u&&u.isAnonymous&&studentCodeVerified&&state.name&&state.studentClass)syncCloudProgress()});if(!fbAuth.currentUser)fbAuth.signInAnonymously().catch(e=>console.warn('Firebase anonymous auth:',e));else if(fbAuth.currentUser.isAnonymous)studentUid=fbAuth.currentUser.uid;return true}catch(e){console.error('Firebase init:',e);return false}}
 function makeAttemptId(){return 'a_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
 function learningScore(){const checks=[['n1q1','B'],['n1q2','A'],['n1videoq1','Thìa kim loại'],['n1videoq2','A'],['n2q1','A'],['n2t2','2'],['n2t3','Bông, xốp và vải len'],['t3q','C']];let correct=0,wrong=0,answered=0;for(const [k,v] of checks){if(state.answers[k]!==undefined&&state.answers[k]!==null&&state.answers[k]!==''){answered++;if(String(state.answers[k])===v)correct++;else wrong++}}return {correct,wrong,answered,total:checks.length,percentCorrect:answered?Math.round(correct/answered*100):0,percentWrong:answered?Math.round(wrong/answered*100):0}}
 function cloudPayload(){return {studentUid,name:state.name,studentClass:state.studentClass,completed:[...state.completed],answers:state.answers,idea:state.idea,layers:state.layers,learningScore:learningScore(),activePage:current,status:attemptFinished?'completed':'in_progress',completedAt:attemptFinished?firebase.firestore.FieldValue.serverTimestamp():null,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}}
-function syncCloudProgress(){if(!fbReady||!studentUid||!state.name||!state.studentClass||!currentAttemptId)return;const identityKey=makeStudentIdentityKey(state.name,state.studentClass);if(activeStudentIdentityKey!==identityKey)return;const payload=cloudPayload();cloudSaveQueue=cloudSaveQueue.then(async()=>{const tomb=await fbDb.collection('deletedStudentIdentities').doc(studentUid).get();if(tomb.exists){console.warn('This student identity was deleted by a teacher; cloud sync is blocked.');return}const studentRef=fbDb.collection('students').doc(studentUid);await studentRef.set({uid:studentUid,identityKey,name:state.name,studentClass:state.studentClass,lastSeenAt:firebase.firestore.FieldValue.serverTimestamp(),latestAttemptId:currentAttemptId,latestScore:payload.learningScore,latestStatus:payload.status},{merge:true});const attemptRef=studentRef.collection('attempts').doc(currentAttemptId);const existing=await attemptRef.get();await attemptRef.set({...payload,...(!existing.exists?{startedAt:firebase.firestore.FieldValue.serverTimestamp()}: {})},{merge:true})}).catch(e=>{console.warn('Cloud save failed:',e);});}
+function syncCloudProgress(){
+ if(!fbReady||!studentCodeVerified||!studentRecordId||!state.name||!state.studentClass||!currentAttemptId)return;
+ const identityKey=makeStudentIdentityKey(state.name,state.studentClass);if(activeStudentIdentityKey!==identityKey)return;
+ const payload=cloudPayload();
+ cloudSaveQueue=cloudSaveQueue.then(async()=>{
+  const tomb=await fbDb.collection('deletedStudentIdentities').doc(studentRecordId).get();
+  if(tomb.exists){console.warn('This student record was deleted by a teacher; cloud sync is blocked.');return}
+  const studentRef=fbDb.collection('students').doc(studentRecordId);
+  await studentRef.set({uid:studentRecordId,identityKey,name:state.name,studentClass:state.studentClass,studentCodeHash:await hashStudentCode(studentCode),lastSeenAt:firebase.firestore.FieldValue.serverTimestamp(),latestAttemptId:currentAttemptId,latestScore:payload.learningScore,latestStatus:payload.status},{merge:true});
+  const attemptRef=studentRef.collection('attempts').doc(currentAttemptId);const existing=await attemptRef.get();
+  await attemptRef.set({...payload,studentUid:studentRecordId,...(!existing.exists?{startedAt:firebase.firestore.FieldValue.serverTimestamp()}: {})},{merge:true});
+  pendingCloudSync=false;localStorage.removeItem('stemPendingCloudSync');
+ }).catch(e=>{pendingCloudSync=true;try{localStorage.setItem('stemPendingCloudSync','1')}catch(_){}console.warn('Cloud save queued for retry:',e);});
+}
+window.addEventListener('online',()=>{if(pendingCloudSync&&studentCodeVerified)syncCloudProgress()});
+async function hashStudentCode(code){const bytes=new TextEncoder().encode(String(code).toUpperCase());const digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function showStudentIdentity(name,studentClass){const badge=$('studentIdentityBadge');if(!badge)return;$('studentIdentityName').textContent=name;$('studentIdentityClass').textContent=studentClass;badge.style.display='flex'}
+async function verifyStudentCode(code){
+ if(!/^[A-Z0-9]{6}$/.test(code))throw new Error('Mã học sinh phải gồm đúng 6 ký tự chữ và số.');
+ if(!fbReady)throw new Error('Website chưa kết nối Firebase. Em hãy báo giáo viên kiểm tra kết nối.');
+ if(!fbAuth.currentUser||!fbAuth.currentUser.isAnonymous){const cred=await fbAuth.signInAnonymously();studentUid=cred.user.uid}else studentUid=fbAuth.currentUser.uid;
+ const hash=await hashStudentCode(code);let d=null;
+ try{const snap=await fbDb.collection('studentCodes').doc(hash).get();if(!snap.exists)throw new Error('Mã học sinh không chính xác. Em hãy kiểm tra lại mã.');d=snap.data();if(d.active!==true)throw new Error('Mã học sinh đã bị vô hiệu hóa. Em hãy liên hệ giáo viên.');try{localStorage.setItem('stemVerified_'+hash,JSON.stringify({name:d.name,studentClass:d.studentClass,studentId:d.studentId,active:d.active}))}catch(_){}}
+ catch(err){let cached=null;try{cached=JSON.parse(localStorage.getItem('stemVerified_'+hash)||'null')}catch(_){}if(!cached||cached.active!==true)throw err;d=cached;pendingCloudSync=true}
+ const recordId=String(d.studentId||'');if(!recordId)throw new Error('Mã chưa được liên kết với hồ sơ học sinh. Em hãy báo giáo viên.');
+ if(navigator.onLine){try{await fbDb.collection('studentSessions').doc(fbAuth.currentUser.uid).set({studentId:recordId,codeHash:hash,verifiedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){console.warn('Session cloud registration pending:',e);pendingCloudSync=true}}
+ studentCodeVerified=true;studentRecordId=recordId;studentCode=code;studentUid=recordId;
+ return {name:String(d.name||''),studentClass:String(d.studentClass||''),studentId:recordId,codeHash:hash};
+}
+
+const DEFAULT_ROSTER_CODES=[]; // Danh sách mã được nhập từ bảng Excel do giáo viên quản lý; không nhúng mã rõ vào mã nguồn công khai.
+function makeStudentRecordId(hash){return 'st_'+hash.slice(0,24)}
+async function importStudentCodes(){
+ const box=$('teacherRosterImport'),msg=$('teacherCodeMessage');if(!fbReady||!fbAuth.currentUser||fbAuth.currentUser.isAnonymous){msg.textContent='Hãy đăng nhập tài khoản giáo viên trước.';return}
+ const lines=String(box.value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length){msg.textContent='Chưa có danh sách để nhập.';return}
+ let ok=0,errors=[];
+ for(let i=0;i<lines.length;i++){
+  const cols=lines[i].split(/\t|\s*;\s*/);const name=(cols[0]||'').trim(),studentClass=(cols[1]||'').trim(),code=(cols[2]||'').trim().toUpperCase();
+  if(!name||!studentClass||!/^[A-Z0-9]{6}$/.test(code)){errors.push('Dòng '+(i+1)+': sai định dạng');continue}
+  try{const hash=await hashStudentCode(code),ref=fbDb.collection('studentCodes').doc(hash),old=await ref.get();
+   if(old.exists&&(old.data().name!==name||old.data().studentClass!==studentClass))throw new Error('Mã này đã được cấp cho học sinh khác.');
+   const allCodes=await fbDb.collection('studentCodes').get();const previous=allCodes.docs.filter(x=>x.data().name===name&&x.data().studentClass===studentClass&&x.id!==hash);
+   const studentId=old.exists?old.data().studentId:(previous[0]?.data().studentId||makeStudentRecordId(hash));
+   for(const prev of previous){await prev.ref.set({active:false,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}
+   await ref.set({studentId,name,studentClass,active:true,codeHint:code.slice(-2),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),...(old.exists?{}:{createdAt:firebase.firestore.FieldValue.serverTimestamp()})},{merge:true});ok++;
+  }catch(e){errors.push('Dòng '+(i+1)+': '+e.message)}
+ }
+ msg.textContent='Đã nhập/cập nhật '+ok+' mã.'+(errors.length?' Lỗi: '+errors.join('; '):'');await loadTeacherCodes();
+}
+function generateCodesForRoster(){
+ const box=$('teacherRosterImport');const lines=String(box.value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const used=new Set();
+ const rows=lines.map(line=>{const cols=line.split(/\t|\s*;\s*/);const name=(cols[0]||'').trim(),cl=(cols[1]||'').trim();if(!name||!cl)return line;let code='';do{const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',buf=new Uint8Array(6);crypto.getRandomValues(buf);code=Array.from(buf,b=>chars[b%chars.length]).join('')}while(used.has(code));used.add(code);return [name,cl,code].join('\t')});
+ box.value=rows.join('\n');$('teacherCodeMessage').textContent='Đã tạo mã 6 ký tự cho '+used.size+' học sinh. Nhấn “Nhập / cập nhật mã học sinh” để lưu lên Firebase.';
+}
+async function loadTeacherCodes(){
+ const box=$('teacherCodeList');if(!fbReady||!fbAuth.currentUser||fbAuth.currentUser.isAnonymous){box.innerHTML='<p class="muted">Cần đăng nhập giáo viên để xem mã.</p>';return}
+ try{const snap=await fbDb.collection('studentCodes').get();const rows=snap.docs.map(d=>({hash:d.id,...d.data()})).sort((a,b)=>compareVietnamese(a.name,b.name));teacherCodeRoster=rows;renderTeacherRosterDirectory();
+  box.innerHTML=rows.length?rows.map(r=>`<div class="teacher-code-row"><span class="code-name"><b>${escapeHtml(r.name||'')}</b><br><span class="muted">Lớp ${escapeHtml(r.studentClass||'')}</span></span><span>${r.active===false?'Đã khóa':'Đang hoạt động'}</span><code>••••${escapeHtml(r.codeHint||'••')}</code><button class="btn secondary" style="margin:0" onclick="toggleStudentCode('${r.hash}',${r.active===false?'true':'false'})">${r.active===false?'Mở mã':'Khóa mã'}</button></div>`).join(''):'<p class="muted">Chưa có mã học sinh.</p>';
+ }catch(e){box.innerHTML='<p class="bad">Không tải được mã: '+escapeHtml(e.message)+'</p>'}
+}
+async function toggleStudentCode(hash,active){try{await fbDb.collection('studentCodes').doc(hash).set({active,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});await loadTeacherCodes()}catch(e){toast('Không thể cập nhật mã: '+e.message)}}
+function teacherAdminTab(tab){
+ const titles={overview:['Tổng quan','Theo dõi tình hình tham gia và tiến độ học tập của học sinh'],students:['Quản lý học sinh','Quản lý hồ sơ, lớp học và mã truy cập của học sinh'],results:['Kết quả học tập','Theo dõi tiến trình, câu trả lời và lịch sử từng lượt học'],analytics:['Phân tích & Báo cáo','Biểu đồ tổng hợp và phân tích kết quả học tập'],about:['Giới thiệu hệ thống','Thông tin về hệ thống quản lý học tập STEM'],import:['Nhập dữ liệu','Nhập danh sách học sinh và mã truy cập hàng loạt']};
+ document.querySelectorAll('#teacherPanel .admin-nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.adminTab===tab));
+ const t=titles[tab]||titles.overview;$('adminPageTitle').textContent=t[0];$('adminPageSubtitle').textContent=t[1];
+ $('teacherOverviewPanel').style.display=tab==='overview'?'block':'none';
+ $('teacherStudentsPanel').style.display=tab==='students'?'block':'none';
+ $('teacherLessonView').style.display=tab==='results'?'block':'none';
+ $('teacherAnalyticsPanel').style.display=tab==='analytics'?'block':'none';
+ $('teacherAboutPanel').style.display=tab==='about'?'block':'none';
+ $('teacherImportPanel').style.display=tab==='import'?'block':'none';
+ if(tab==='students'){renderTeacherRosterDirectory();loadTeacherCodes()}
+ if(tab==='results'&&teacherSelectedLesson)renderTeacherStudentList();
+ if(tab==='analytics'&&teacherStudentsData.length){const attempts=teacherStudentsData.flatMap(s=>s.attempts||[]);renderTeacherQuestionStats(attempts);renderTeacherAnalytics()}
+}
+function renderTeacherRosterDirectory(){
+ const host=$('teacherRosterDirectory');if(!host)return;
+ const codes=teacherCodeRoster||[],profiles=teacherStudentsData||[],rows=[];const matched=new Set();
+ codes.forEach(c=>{const profile=profiles.find(s=>(c.studentId&&s.uid===c.studentId)||(!c.studentId&&normSearch(s.name)===normSearch(c.name)&&normSearch(s.studentClass)===normSearch(c.studentClass)));if(profile)matched.add(profile.uid);rows.push({name:c.name||profile?.name||'Chưa có tên',studentClass:c.studentClass||profile?.studentClass||'',codeHint:c.codeHint||'••',active:c.active!==false,attempts:profile?.attempts||[]})});
+ profiles.filter(s=>!matched.has(s.uid)).forEach(s=>rows.push({name:s.name,studentClass:s.studentClass,codeHint:'—',active:false,attempts:s.attempts||[]}));
+ rows.sort((a,b)=>compareVietnamese(a.name,b.name));
+ if(!rows.length){host.innerHTML='<div class="admin-empty-hint">Chưa có hồ sơ hoặc mã học sinh. Hãy nhập danh sách tại mục Nhập dữ liệu.</div>';return}
+ host.innerHTML='<div class="admin-roster-wrap"><table class="admin-roster-table"><thead><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Mã</th><th>Số lượt học</th><th>Trạng thái mã</th></tr></thead><tbody>'+rows.map((s,i)=>{const last=s.attempts[0];const status=last?(isCompletedAttempt(last)?'Đã hoàn thành':'Đang học'):'Chưa bắt đầu';return `<tr><td>${i+1}</td><td><b>${escapeHtml(s.name)}</b></td><td>${escapeHtml(s.studentClass||'—')}</td><td><code>••${escapeHtml(s.codeHint)}</code></td><td>${s.attempts.length}</td><td>${s.active?'Đang hoạt động':'Đã khóa'}</td></tr>`}).join('')+'</tbody></table></div>';
+}
+function svgEmpty(msg){return '<div class="admin-chart-empty">'+escapeHtml(msg)+'</div>'}
+function renderTeacherAnalytics(){
+ const students=teacherStudentsData||[],attempts=students.flatMap(s=>s.attempts||[]);
+ const completed=students.filter(s=>(s.attempts||[]).length&&isCompletedAttempt(s.attempts[0])).length;
+ const inProgress=students.filter(s=>(s.attempts||[]).length&&!isCompletedAttempt(s.attempts[0])).length;
+ const notStarted=Math.max(0,students.length-completed-inProgress);
+ const statusTotal=completed+inProgress+notStarted;
+ const statusEl=$('chartStudentStatus');
+ if(statusEl){if(!statusTotal)statusEl.innerHTML=svgEmpty('Chưa có dữ liệu học sinh để phân tích.');else{
+  const vals=[completed,inProgress,notStarted],colors=['#16a36a','#3b82f6','#cbd5e1'],circ=2*Math.PI*68;let offset=0,segments='';
+  vals.forEach((v,i)=>{if(!v)return;const len=v/statusTotal*circ;segments+=`<circle cx="100" cy="100" r="68" fill="none" stroke="${colors[i]}" stroke-width="22" stroke-dasharray="${len} ${circ-len}" stroke-dashoffset="${-offset}"/>`;offset+=len});
+  statusEl.innerHTML=`<svg viewBox="0 0 320 205" role="img" aria-label="Biểu đồ trạng thái học sinh"><g transform="translate(10 0) rotate(-90 100 100)"><circle cx="100" cy="100" r="68" fill="none" stroke="#eef2f6" stroke-width="22"/>${segments}</g><text x="110" y="96" text-anchor="middle" font-size="23" font-weight="700" fill="#173b63">${students.length}</text><text x="110" y="115" text-anchor="middle" font-size="10" fill="#718096">Học sinh</text><g font-size="12" fill="#475467"><rect x="205" y="48" width="10" height="10" rx="2" fill="#16a36a"/><text x="221" y="57">Hoàn thành: ${completed}</text><rect x="205" y="78" width="10" height="10" rx="2" fill="#3b82f6"/><text x="221" y="87">Đang học: ${inProgress}</text><rect x="205" y="108" width="10" height="10" rx="2" fill="#cbd5e1"/><text x="221" y="117">Chưa bắt đầu: ${notStarted}</text></g></svg>`;
+ }}
+ const qstats=LEARNING_QUESTIONS.map(q=>{let correct=0,wrong=0;attempts.forEach(a=>{const v=a.answers?.[q.key];if(v===undefined||v===null||String(v).trim()==='')return;if(String(v).trim()===String(q.correct).trim())correct++;else wrong++});return {q,correct,wrong,total:correct+wrong,rate:(correct+wrong)?Math.round(correct/(correct+wrong)*100):0}});
+ const acc=$('chartQuestionAccuracy'),cw=$('chartCorrectWrong');
+ const valid=qstats.filter(x=>x.total);
+ if(acc)acc.innerHTML=valid.length?`<svg viewBox="0 0 520 ${Math.max(170,valid.length*34+30)}" role="img" aria-label="Tỷ lệ trả lời đúng theo câu hỏi">${valid.map((x,i)=>{const y=22+i*34;return `<text x="4" y="${y+13}" font-size="11" fill="#475467">C${i+1}</text><rect x="42" y="${y}" width="390" height="17" rx="5" fill="#e8edf3"/><rect x="42" y="${y}" width="${390*x.rate/100}" height="17" rx="5" fill="#16a36a"/><text x="444" y="${y+13}" font-size="11" fill="#173b63" font-weight="700">${x.rate}%</text>`}).join('')}</svg>`:svgEmpty('Chưa có câu trả lời để tính tỷ lệ đúng.');
+ if(cw)cw.innerHTML=valid.length?`<svg viewBox="0 0 520 ${Math.max(170,valid.length*36+30)}" role="img" aria-label="Số câu đúng và sai">${valid.map((x,i)=>{const y=22+i*36,max=Math.max(1,...valid.map(v=>v.total)),scale=340/max;return `<text x="4" y="${y+13}" font-size="11" fill="#475467">C${i+1}</text><rect x="42" y="${y}" width="${x.correct*scale}" height="16" rx="4" fill="#16a36a"/><rect x="${42+x.correct*scale}" y="${y}" width="${x.wrong*scale}" height="16" rx="4" fill="#e07a42"/><text x="${Math.min(495,48+x.total*scale)}" y="${y+13}" font-size="11" fill="#475467">${x.correct} đúng · ${x.wrong} sai</text>`}).join('')}</svg>`:svgEmpty('Chưa có dữ liệu đúng/sai.');
+ const dateMap=new Map();attempts.forEach(a=>{let d=a.updatedAt||a.completedAt||a.createdAt||a.startedAt;try{if(d&&typeof d.toDate==='function')d=d.toDate();else if(d&&d.seconds)d=new Date(d.seconds*1000);else if(d)d=new Date(d);if(d instanceof Date&&!isNaN(d)) {const k=d.toLocaleDateString('vi-VN');dateMap.set(k,(dateMap.get(k)||0)+1)}}catch(e){}});
+ const part=$('chartParticipation'),dates=[...dateMap.entries()].slice(-7);
+ if(part)part.innerHTML=dates.length?`<svg viewBox="0 0 520 210" role="img" aria-label="Lượt tham gia theo ngày"><line x1="42" y1="170" x2="500" y2="170" stroke="#cbd5e1"/>${dates.map(([d,v],i)=>{const x=55+i*64,h=Math.max(4,v*16);return `<rect x="${x}" y="${170-h}" width="34" height="${h}" rx="5" fill="#3b82f6"/><text x="${x+17}" y="${164-h}" text-anchor="middle" font-size="11" fill="#173b63">${v}</text><text x="${x+17}" y="190" text-anchor="middle" font-size="10" fill="#667085">${escapeHtml(d.slice(0,5))}</text>`}).join('')}</svg>`:svgEmpty('Chưa có mốc thời gian hợp lệ trong dữ liệu lượt học.');
+}
+function updateTeacherOverview(){const students=teacherStudentsData||[];const attempts=students.flatMap(s=>s.attempts||[]);$('adminOverviewStudents').textContent=students.length;$('adminOverviewAttempts').textContent=attempts.length;$('adminOverviewCompleted').textContent=attempts.filter(a=>a.status==='completed'||a.completed===true).length}
 function openTeacherPanel(){const p=$('teacherPanel');p.style.display='block';if(!fbReady){$('teacherStatus').textContent='Chưa kết nối Firebase.';$('teacherLoginMsg').textContent='Không thể kết nối Firebase. Kiểm tra cấu hình và kết nối mạng.'}else if(fbAuth.currentUser&&!fbAuth.currentUser.isAnonymous){verifyTeacherAndLoad()}}
 function closeTeacherPanel(){$('teacherPanel').style.display='none'}
 async function teacherLoginNow(){if(!fbReady){$('teacherLoginMsg').textContent='Chưa cấu hình Firebase Web config.';return}const email=$('teacherEmail').value.trim(),password=$('teacherPassword').value;if(!email||!password){$('teacherLoginMsg').textContent='Nhập email và mật khẩu.';return}try{await fbAuth.signInWithEmailAndPassword(email,password);await verifyTeacherAndLoad()}catch(e){$('teacherLoginMsg').textContent='Đăng nhập không thành công: '+(e.message||e.code)}}
-async function verifyTeacherAndLoad(){const u=fbAuth.currentUser;if(!u||u.isAnonymous)return;try{const d=await fbDb.collection('teachers').doc(u.uid).get();if(!d.exists||d.data().role!=='teacher'||d.data().active!==true){$('teacherLoginMsg').textContent='Tài khoản chưa được cấp quyền giáo viên trong teachers/{UID}.';await fbAuth.signOut();return}$('teacherLogin').style.display='none';$('teacherDashboard').style.display='block';$('teacherStatus').textContent='Đã đăng nhập: '+u.email;await loadTeacherData();startTeacherAutoRefresh()}catch(e){$('teacherLoginMsg').textContent='Không thể kiểm tra quyền: '+e.message}}
-let teacherStudentsData=[],teacherSelectedStudent=null,teacherSelectedLesson=1;
+async function verifyTeacherAndLoad(){const u=fbAuth.currentUser;if(!u||u.isAnonymous)return;try{const d=await fbDb.collection('teachers').doc(u.uid).get();if(!d.exists||d.data().role!=='teacher'||d.data().active!==true){$('teacherLoginMsg').textContent='Tài khoản chưa được cấp quyền giáo viên trong teachers/{UID}.';await fbAuth.signOut();return}$('teacherLogin').style.display='none';$('teacherDashboard').style.display='block';$('teacherStatus').textContent='Đã đăng nhập: '+u.email;await loadTeacherData();await loadTeacherCodes();startTeacherAutoRefresh()}catch(e){$('teacherLoginMsg').textContent='Không thể kiểm tra quyền: '+e.message}}
+let teacherStudentsData=[],teacherCodeRoster=[],teacherSelectedStudent=null,teacherSelectedLesson=1;
 const LEARNING_QUESTIONS=[
  {key:'n1q1',title:'Bài 1 · Nhiệm vụ 1 · Câu hỏi 1',correct:'B',options:{A:'Đặt mỗi chiếc thìa vào một cốc nước có nhiệt độ khác nhau',B:'Đặt cả ba chiếc thìa vào cùng một cốc nước ấm',C:'Chỉ đặt một chiếc thìa vào nước ấm rồi quan sát'}},
  {key:'n1q2',title:'Bài 1 · Nhiệm vụ 1 · Câu hỏi 2',correct:'A',options:{A:'Dùng thìa gần giống nhau, cùng độ sâu và cùng thời gian',B:'Dùng thìa khác kích thước và thời gian khác nhau',C:'Thay đổi nhiệt độ nước ở mỗi lần thử'}},
@@ -147,8 +356,11 @@ async function loadTeacherData(){
    rows.push({uid:doc.id,name:d.name||latest.name||'Chưa có tên',studentClass:d.studentClass||latest.studentClass||'',attempts,raw:d});
   }
   teacherStudentsData=rows;
+  updateTeacherOverview();
   if($('teacherLessonView').style.display!=='none')selectTeacherLesson(teacherSelectedLesson);
   else renderTeacherStudentList();
+  renderTeacherRosterDirectory();
+  renderTeacherAnalytics();
  }catch(e){$('teacherStatus').textContent='Không tải được dữ liệu: '+e.message}
  finally{teacherDataLoading=false}
 }
@@ -187,7 +399,15 @@ function selectTeacherLesson(n){
  if(classes.includes(old))filter.value=old;
  renderTeacherStudentList();
  renderTeacherQuestionStats(attempts);
- closeTeacherStudentDetail();
+ renderTeacherRosterDirectory();
+ renderTeacherAnalytics();
+ // Giữ phần chi tiết đang mở khi dữ liệu tự động làm mới; cập nhật nội dung
+ // bằng dữ liệu mới nhất thay vì đóng panel sau mỗi lần refresh.
+ if(teacherSelectedStudent?.uid){
+  const selected=teacherStudentsData.find(s=>s.uid===teacherSelectedStudent.uid);
+  if(selected)openTeacherStudentDetail(selected.uid,false);
+  else closeTeacherStudentDetail();
+ }
 }
 function renderTeacherStudentList(){
  const q=normSearch($('teacherSearch')?.value||''),cl=$('teacherClassFilter')?.value||'',dir=$('teacherSort')?.value||'az';
@@ -241,7 +461,7 @@ function renderTeacherQuestionStats(attempts){
  }).join('');
  $('teacherQuestionStats').innerHTML=html;
 }
-function openTeacherStudentDetail(uid){const s=teacherStudentsData.find(x=>x.uid===uid);if(!s)return;teacherSelectedStudent=s;$('teacherStudentDetail').style.display='block';$('teacherDetailName').textContent=s.name+' – Lớp '+s.studentClass;let html=`<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><button type="button" class="btn" style="background:#b42318" onclick="deleteTeacherStudent('${escapeHtml(s.uid)}')">Xóa hồ sơ học sinh và toàn bộ lịch sử</button></div><div class="card"><b>Thông tin học sinh</b><p>Họ tên: ${escapeHtml(s.name)}</p><p>Lớp: ${escapeHtml(s.studentClass)}</p><p>Số lượt tham gia Bài 1: ${s.attempts.length}</p></div><h3>Lịch sử từng lần tham gia</h3>`;html+=s.attempts.map((a,i)=>{const z=calculateAttemptQuestionScore(a),date=a.updatedAt?.toDate?.()?.toLocaleString('vi-VN')||a.startedAt?.toDate?.()?.toLocaleString('vi-VN')||'Chưa có thời gian';return `<div class="question"><b>Lần ${s.attempts.length-i}</b> · ${escapeHtml(date)}<p>Đúng ${z.correct||0} · Sai ${z.wrong||0} · Đã trả lời ${z.answered}/${z.total} câu</p><details><summary>Xem kết quả từng câu và câu trả lời tự luận</summary>${LEARNING_QUESTIONS.map(q=>{const v=a.answers?.[q.key];return `<p>${escapeHtml(q.title)}: ${v===undefined?'Chưa trả lời':escapeHtml(v)} – ${v===undefined?'':String(v)===q.correct?'Đúng':'Sai'}</p>`}).join('')}<p><b>Câu tự luận Tình huống 3:</b><br>${escapeHtml(a.answers?.n2reason||'Chưa có câu trả lời')}</p><p><b>Giải thích ý tưởng:</b><br>${escapeHtml(a.idea?.reason||'Chưa có')}</p><p><b>Dự đoán và câu trả lời ghi nhận khác:</b><br>${escapeHtml(a.answers?.prediction||'Được lưu trong dữ liệu câu trả lời của lượt học')}</p></details></div>`}).join('');$('teacherDetailBody').innerHTML=html;$('teacherStudentDetail').scrollIntoView({behavior:'smooth',block:'start'})}
+function openTeacherStudentDetail(uid,scroll=true){const s=teacherStudentsData.find(x=>x.uid===uid);if(!s)return;teacherSelectedStudent=s;$('teacherStudentDetail').style.display='block';$('teacherDetailName').textContent=s.name+' – Lớp '+s.studentClass;let html=`<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><button type="button" class="btn" style="background:#b42318" onclick="deleteTeacherStudent('${escapeHtml(s.uid)}')">Xóa hồ sơ học sinh và toàn bộ lịch sử</button></div><div class="card"><b>Thông tin học sinh</b><p>Họ tên: ${escapeHtml(s.name)}</p><p>Lớp: ${escapeHtml(s.studentClass)}</p><p>Số lượt tham gia Bài 1: ${s.attempts.length}</p></div><h3>Lịch sử từng lần tham gia</h3>`;html+=s.attempts.map((a,i)=>{const z=calculateAttemptQuestionScore(a),date=a.updatedAt?.toDate?.()?.toLocaleString('vi-VN')||a.startedAt?.toDate?.()?.toLocaleString('vi-VN')||'Chưa có thời gian';return `<div class="question"><b>Lần ${s.attempts.length-i}</b> · ${escapeHtml(date)}<p>Đúng ${z.correct||0} · Sai ${z.wrong||0} · Đã trả lời ${z.answered}/${z.total} câu</p><details><summary>Xem kết quả từng câu và câu trả lời tự luận</summary>${LEARNING_QUESTIONS.map(q=>{const v=a.answers?.[q.key];return `<p>${escapeHtml(q.title)}: ${v===undefined?'Chưa trả lời':escapeHtml(v)} – ${v===undefined?'':String(v)===q.correct?'Đúng':'Sai'}</p>`}).join('')}<p><b>Câu tự luận Tình huống 3:</b><br>${escapeHtml(a.answers?.n2reason||'Chưa có câu trả lời')}</p><p><b>Giải thích ý tưởng:</b><br>${escapeHtml(a.idea?.reason||'Chưa có')}</p><p><b>Dự đoán và câu trả lời ghi nhận khác:</b><br>${escapeHtml(a.answers?.prediction||'Được lưu trong dữ liệu câu trả lời của lượt học')}</p></details></div>`}).join('');const previousDetailsState=Array.from($('teacherDetailBody').querySelectorAll('details')).map(detail=>detail.open);$('teacherDetailBody').innerHTML=html;$('teacherDetailBody').querySelectorAll('details').forEach((detail,index)=>{detail.open=previousDetailsState[index]??false});if(scroll)$('teacherStudentDetail').scrollIntoView({behavior:'smooth',block:'start'})}
 async function deleteTeacherStudent(uid){
  const u=fbAuth?.currentUser;
  if(!u||u.isAnonymous){alert('Vui lòng đăng nhập bằng tài khoản giáo viên trước khi xóa học sinh.');return}
@@ -253,6 +473,8 @@ async function deleteTeacherStudent(uid){
   const teacherDoc=await fbDb.collection('teachers').doc(u.uid).get();
   if(!teacherDoc.exists||teacherDoc.data().role!=='teacher'||teacherDoc.data().active!==true){throw new Error('Tài khoản hiện tại không có quyền xóa học sinh.')}
   const studentRef=fbDb.collection('students').doc(uid);
+  const codes=await fbDb.collection('studentCodes').get();
+  for(const codeDoc of codes.docs){if(codeDoc.data().studentId===uid)await codeDoc.ref.set({active:false,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}
   const identityKey=student.raw?.identityKey||makeStudentIdentityKey(student.name,student.studentClass);
   await fbDb.collection('deletedStudentIdentities').doc(uid).set({studentUid:uid,identityKey,name:student.name,studentClass:student.studentClass,deletedAt:firebase.firestore.FieldValue.serverTimestamp(),deletedBy:u.uid});
   const attemptsSnap=await studentRef.collection('attempts').get();
@@ -334,7 +556,7 @@ function navigate(n){
   const sec=$('s'+n);if(!sec)return;
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   sec.classList.add('active');current=n;saveProgress();
-  if(n===21&&stageIsComplete(18)){state.completed.add(21);attemptFinished=true;saveProgress();renderFinalSummary();}
+  if(n===21&&stageIsComplete(18)&&[2,3,6,7,8,9,10,11,12,13,14,16,17,18].every(isPageComplete)){state.completed.add(21);attemptFinished=true;saveProgress();renderFinalSummary();}
   setBadges();updateStageNav();addBackButton(n);scrollTo({top:0,behavior:'smooth'});
   if(n===2)initVideo();if(n===6)initVideo2();if(n===10)initN1Video();
   if(n===17&&isPageComplete(17))$('t3conclusion').style.display='block';
@@ -404,67 +626,34 @@ function resetLessonUI(){
   ['videoNext','video2next','layerNext'].forEach(id=>{const b=$(id);if(b)b.disabled=true;});
 }
 async function start(){
- const n=$('studentName').value.trim(),cl=$('studentClass').value.trim();
- if(!n){toast('Em hãy nhập tên học sinh.');return}
- if(!cl){toast('Em hãy nhập lớp của mình.');return}
- const nextIdentity=makeStudentIdentityKey(n,cl);
- let local=null;
- try{const raw=localStorage.getItem('stemProgressV10');local=raw?JSON.parse(raw):null}catch(e){}
- let skipCloudRestore=false;
- const localMatches=local&&local.attemptId&&makeStudentIdentityKey(local.name,local.studentClass)===nextIdentity;
- if(localMatches){
-  const done=local.status==='completed'||local.attemptFinished===true||Number(local.activePage)===21;
-  const resume=confirm(done
-   ?'Em đã có kết quả hoàn thành trước đó.\n\nChọn OK để xem lại kết quả gần nhất.\nChọn Hủy để bắt đầu một lượt học mới.'
-   :'Em có tiến độ học tập chưa hoàn thành.\n\nChọn OK để tiếp tục từ chỗ đã lưu.\nChọn Hủy để bắt đầu một lượt học mới.');
-  if(resume){
-   state.name=n;state.studentClass=cl;restoreAttemptData(local);studentStartedThisSession=true;setLearningNavAccess(true);activeStudentIdentityKey=nextIdentity;
-   try{localStorage.setItem('stemActiveIdentityKey',nextIdentity)}catch(e){}
-   setBadges();
-   if(attemptFinished){displayRestoredPage(21);toast('Đã mở lại kết quả hoàn thành gần nhất.');}
-   else{const page=Number(local.activePage)||22;displayRestoredPage([1,22,23,24,25].includes(page)?22:page);toast('Đã khôi phục tiến độ học tập trước đó.');}
-   return;
+ const code=String($('studentCodeInput')?.value||'').trim().toUpperCase();
+ if(!/^[A-Z0-9]{6}$/.test(code)){toast('Em hãy nhập mã học sinh gồm đúng 6 ký tự.');return}
+ const btn=document.querySelector('#s1 button[onclick="start()"]');if(btn){btn.disabled=true;btn.textContent='Đang xác thực...'}
+ try{
+  const student=await verifyStudentCode(code),n=student.name,cl=student.studentClass;
+  if(!n||!cl)throw new Error('Hồ sơ mã học sinh chưa có đầy đủ họ tên và lớp.');
+  state.name=n;state.studentClass=cl;activeStudentIdentityKey=makeStudentIdentityKey(n,cl);
+  localStorage.setItem('stemActiveIdentityKey',activeStudentIdentityKey);localStorage.setItem('stemStudentRecordId',student.studentId);
+  showStudentIdentity(n,cl);studentStartedThisSession=true;setLearningNavAccess(true);
+  let local=null;try{const raw=localStorage.getItem('stemProgressV10');local=raw?JSON.parse(raw):null}catch(_){}
+  const localMatches=local&&local.studentRecordId===student.studentId;
+  if(localMatches&&local.attemptId){
+   const resume=confirm(local.status==='completed'?'Em đã hoàn thành bài học trên thiết bị này. Chọn OK để xem lại kết quả, Hủy để bắt đầu lượt mới.':'Tìm thấy tiến độ đã lưu trên thiết bị này. Chọn OK để tiếp tục, Hủy để bắt đầu lượt mới.');
+   if(resume){restoreAttemptData(local);currentAttemptId=local.attemptId;activeStudentIdentityKey=makeStudentIdentityKey(n,cl);studentRecordId=student.studentId;studentUid=student.studentId;studentCodeVerified=true;showStudentIdentity(n,cl);displayRestoredPage(attemptFinished?21:([1,22,23,24,25].includes(Number(local.activePage))?22:Number(local.activePage)||22));saveProgress();toast('Đã khôi phục tiến trình học tập.');return}
   }
-  skipCloudRestore=true;
- }
- const identityChanged=!!activeStudentIdentityKey&&activeStudentIdentityKey!==nextIdentity;
- if(identityChanged&&fbReady&&fbAuth.currentUser?.isAnonymous){await fbAuth.signOut();studentUid=null}
- if(fbReady){
-  try{
-   if(!fbAuth.currentUser||!fbAuth.currentUser.isAnonymous){const c=await fbAuth.signInAnonymously();studentUid=c.user.uid}
-   else studentUid=fbAuth.currentUser.uid;
-   if(!skipCloudRestore){
-    const profile=await fbDb.collection('students').doc(studentUid).get();
-    if(profile.exists&&profile.data().identityKey===nextIdentity&&profile.data().latestAttemptId){
-     const cloudAttempt=await profile.ref.collection('attempts').doc(profile.data().latestAttemptId).get();
-     if(cloudAttempt.exists){
-      const data=cloudAttempt.data(),done=data.status==='completed'||Number(data.activePage)===21;
-      const resume=confirm(done
-       ?'Em đã có kết quả hoàn thành được lưu trên đám mây.\n\nChọn OK để xem lại kết quả.\nChọn Hủy để bắt đầu lượt học mới.'
-       :'Tìm thấy tiến độ học tập đã lưu trên đám mây.\n\nChọn OK để tiếp tục.\nChọn Hủy để bắt đầu lượt học mới.');
-      if(resume){
-       state.name=n;state.studentClass=cl;restoreAttemptData({...data,attemptId:cloudAttempt.id});studentStartedThisSession=true;setLearningNavAccess(true);
-       activeStudentIdentityKey=nextIdentity;localStorage.setItem('stemActiveIdentityKey',nextIdentity);
-       saveProgress();displayRestoredPage(attemptFinished?21:([1,22,23,24,25].includes(Number(data.activePage))?22:Number(data.activePage)||22));
-       toast(attemptFinished?'Đã khôi phục kết quả hoàn thành gần nhất.':'Đã khôi phục tiến độ từ Firebase.');return;
-      }
-     }
-    }
+  const profile=await fbDb.collection('students').doc(student.studentId).get();
+  if(profile.exists&&profile.data().latestAttemptId){
+   const attempt=await profile.ref.collection('attempts').doc(profile.data().latestAttemptId).get();
+   if(attempt.exists){const data=attempt.data(),done=data.status==='completed';const resume=confirm(done?'Em đã có kết quả hoàn thành được lưu. Chọn OK để xem lại, Hủy để bắt đầu lượt mới.':'Tìm thấy tiến độ học tập đã lưu trên đám mây. Chọn OK để tiếp tục, Hủy để bắt đầu lượt mới.');
+    if(resume){restoreAttemptData({...data,attemptId:attempt.id});studentRecordId=student.studentId;studentUid=student.studentId;studentCodeVerified=true;showStudentIdentity(n,cl);displayRestoredPage(attemptFinished?21:([1,22,23,24,25].includes(Number(data.activePage))?22:Number(data.activePage)||22));saveProgress();toast(attemptFinished?'Đã khôi phục kết quả hoàn thành.':'Đã khôi phục tiến độ từ Firebase.');return}
    }
-  }catch(e){console.warn('Could not restore cloud attempt:',e)}
- }
- state.name=n;state.studentClass=cl;studentStartedThisSession=true;setLearningNavAccess(true);state.completed=new Set([1]);state.answers={};state.idea={};state.layers={};
- currentAttemptId=makeAttemptId();attemptFinished=false;seenLayers=new Set();resetLessonUI();activeStudentIdentityKey=nextIdentity;
- try{localStorage.setItem('stemActiveIdentityKey',nextIdentity)}catch(e){}
- saveProgress();setBadges();navigate(22);
- if(fbReady){
-  try{
-   if(!fbAuth.currentUser||!fbAuth.currentUser.isAnonymous){const c=await fbAuth.signInAnonymously();studentUid=c.user.uid}
-   else studentUid=fbAuth.currentUser.uid;
-   syncCloudProgress();
-  }catch(e){console.warn('Could not establish student session:',e)}
- }
+  }
+  state.completed=new Set([1]);state.answers={};state.idea={};state.layers={};currentAttemptId=makeAttemptId();attemptFinished=false;seenLayers=new Set();resetLessonUI();
+  studentRecordId=student.studentId;studentUid=student.studentId;studentCodeVerified=true;saveProgress();setBadges();navigate(22);syncCloudProgress();
+ }catch(e){studentCodeVerified=false;studentRecordId='';studentUid=null;toast(e.message||'Không thể xác thực mã học sinh.');console.warn('Student code login failed:',e)}
+ finally{if(btn){btn.disabled=false;btn.textContent='Xác nhận và bắt đầu ›'}}
 }
+
 function restoreAttemptData(x){currentAttemptId=x.attemptId||makeAttemptId();attemptFinished=x.status==='completed'||x.attemptFinished===true||Number(x.activePage)===21;state.name=x.name||state.name;state.studentClass=x.studentClass||state.studentClass;state.completed=new Set(Array.isArray(x.completed)?x.completed:[]);state.answers={...(x.answers||{})};state.idea={...(x.idea||{})};state.layers={...(x.layers||{})};seenLayers=new Set(Object.keys(state.layers));resetLessonUI();document.querySelectorAll('input[type=radio]').forEach(el=>{const v=state.answers[el.name];if(v!==undefined&&String(v)===el.value)el.checked=true});['n1q1','n1q2','n1videoq1','n1videoq2','n2q1','n2t2','n2t3','t3q'].forEach(name=>{if(state.answers[name]!==undefined)document.querySelectorAll('input[name="'+name+'"]').forEach(el=>el.disabled=true)});if($('ch2'))$('ch2').value=state.answers.challenge2||'';if($('n2reason'))$('n2reason').value=state.answers.n2reason||'';if($('reason'))$('reason').value=state.idea.reason||'';if($('knowledgeAck'))$('knowledgeAck').checked=state.answers.knowledgeAck===true;for(const [name,value] of [['outer',state.idea.outer],['insul',state.idea.insul],['close',state.idea.close]])if(value!==undefined){const el=[...document.querySelectorAll('input[name='+name+']')].find(x=>x.value===value);if(el)el.checked=true}document.querySelectorAll('.layer').forEach(el=>{const label=el.textContent.includes('Vỏ ngoài')?'Vỏ ngoài (lớp định hình)':el.textContent.includes('Lớp giữ nhiệt')?'Lớp giữ nhiệt chính (lớp cản nhiệt)':'Lớp lót bên trong';if(state.layers[label])el.classList.add('active')});setBadges();updateStageNav();} 
 function displayRestoredPage(page){document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));if(!$('s'+page))page=22;$('s'+page).classList.add('active');current=page;if(page===21)renderFinalSummary();if(page===2)initVideo();if(page===6)initVideo2();if(page===10)initN1Video();setBadges();updateStageNav();addBackButton(page);syncPageControls(page);scrollTo({top:0,behavior:'smooth'});} 
 function beginRedo(){state.completed=new Set([1]);state.answers={};state.idea={};state.layers={};currentAttemptId=makeAttemptId();attemptFinished=false;seenLayers=new Set();resetLessonUI();saveProgress();setBadges();navigate(22);toast('Đã bắt đầu lượt làm mới. Kết quả chính thức chỉ cập nhật khi em hoàn thành.')}
@@ -621,11 +810,11 @@ function installSingleAttemptRules(){
 function addBackButton(n){const sec=$('s'+n);if(!sec||n===1)return;let b=sec.querySelector('.back-btn');if(b)return;const map={22:1,23:22,24:1,25:1,2:23,3:2,6:3,7:6,8:7,9:8,10:9,11:10,12:11,13:12,14:13,16:14,17:16,18:17,21:18};const prev=map[n];if(!prev)return;b=document.createElement('button');b.className='btn secondary back-btn';b.textContent='← Quay lại';b.onclick=()=>show(prev);sec.insertBefore(b,sec.firstChild)}
 function go(n){if(n===1){show(1);return}if(state.completed.has(n))show(n);else toast('Em hãy hoàn thành các trang trước đó nhé.')}
 function toast(t){let x=document.getElementById('toast');if(!x){x=document.createElement('div');x.id='toast';x.style='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#17324d;color:white;padding:12px 16px;border-radius:12px;z-index:99;max-width:90%;text-align:center';document.body.appendChild(x)}x.textContent=t;x.style.display='block';clearTimeout(window.toastT);window.toastT=setTimeout(()=>x.style.display='none',2300)}
-function saveProgress(){try{localStorage.setItem('stemProgressV10',JSON.stringify({name:state.name,studentClass:state.studentClass,completed:[...state.completed],answers:state.answers,idea:state.idea,layers:state.layers,activePage:current,attemptId:currentAttemptId,status:attemptFinished?'completed':'in_progress',attemptFinished}))}catch(e){}if(fbReady&&studentUid&&currentAttemptId)syncCloudProgress()}
+function saveProgress(){try{localStorage.setItem('stemProgressV10',JSON.stringify({name:state.name,studentClass:state.studentClass,studentRecordId,completed:[...state.completed],answers:state.answers,idea:state.idea,layers:state.layers,activePage:current,attemptId:currentAttemptId,status:attemptFinished?'completed':'in_progress',attemptFinished}))}catch(e){}if(fbReady&&studentCodeVerified&&studentUid&&currentAttemptId)syncCloudProgress()}
 function loadProgress(){
   try{
     const saved=localStorage.getItem('stemProgressV10');const x=saved?JSON.parse(saved):null;
-    if(x){restoreAttemptData(x);activeStudentIdentityKey=makeStudentIdentityKey(state.name,state.studentClass);try{localStorage.setItem('stemActiveIdentityKey',activeStudentIdentityKey)}catch(e){}
+    if(x){/* Chỉ khôi phục dữ liệu sau khi mã học sinh được xác thực; không tự mở bài khi chưa nhập mã. */return;restoreAttemptData(x);activeStudentIdentityKey=makeStudentIdentityKey(state.name,state.studentClass);try{localStorage.setItem('stemActiveIdentityKey',activeStudentIdentityKey)}catch(e){}
       const chain=[2,3,6,7,8,9,10,11,12,13,14,16,17,18];
       let previous=true;for(const page of chain){const done=previous&&isPageComplete(page);if(done)state.completed.add(page);else{state.completed.delete(page);previous=false}}
       seenLayers=new Set(Object.keys(state.layers));
@@ -651,6 +840,6 @@ function loadProgress(){
   }catch(e){state.name='';state.studentClass='';state.completed=new Set();state.answers={};state.idea={};state.layers={};seenLayers=new Set();}
 }
 initFirebase();
-$('studentName')?.addEventListener('keydown',e=>{if(e.key==='Enter')start()});$('studentClass')?.addEventListener('keydown',e=>{if(e.key==='Enter')start()});loadProgress();
+$('studentCodeInput')?.addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)});$('studentCodeInput')?.addEventListener('keydown',e=>{if(e.key==='Enter')start()});loadProgress();
 installSingleAttemptRules();setBadges();updateStageNav();prepareNextButtons();
 </script></body></html>
