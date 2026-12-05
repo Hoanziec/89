@@ -85,3 +85,64 @@ Tỷ lệ đúng/sai chỉ lấy 8 câu hỏi có đáp án chấm đúng/sai tr
 - Học sinh chủ động bấm **Làm lại bài** trên trang kết quả để tạo attempt mới. Attempt mới chỉ trở thành kết quả chính thức sau khi hoàn thành.
 - Dashboard chỉ lấy attempt hoàn thành gần nhất của từng UID để tính tỷ lệ đúng/sai và danh sách học sinh trả lời từng câu. Các attempt cũ vẫn được giữ trong lịch sử.
 - Vì học sinh hiện dùng Anonymous Authentication, UID phụ thuộc phiên trình duyệt/thiết bị. Chỉ nhập họ tên/lớp không thể khôi phục chắc chắn trên thiết bị khác hoặc sau khi mất phiên; cần bổ sung định danh/tài khoản ở giai đoạn sau nếu muốn hỗ trợ trường hợp đó.
+
+## 7. Đăng nhập bằng mã học sinh 6 ký tự (bản cập nhật)
+- Trang học sinh giữ bố cục/thiết kế hiện tại; ô nhập tên và lớp được thay bằng một ô mã học sinh 6 ký tự. Sau khi xác thực, tên và lớp được hiển thị cố định phía trên, không nằm đè lên nội dung bài.
+- Mỗi mã được chuẩn hóa chữ in hoa và băm SHA-256 trước khi tra cứu trong `studentCodes/{codeHash}`. Mã gốc không được nhúng trong JavaScript công khai.
+- Giáo viên đăng nhập → Quản lý mã học sinh → dán danh sách 3 cột (Họ tên, Lớp, Mã) phân cách bằng tab → Nhập / cập nhật mã học sinh. Mã được lưu ở dạng băm; Firestore giữ mã học sinh ID ổn định để khôi phục tiến trình giữa các thiết bị.
+- Danh sách mã do giáo viên quản lý. Không xóa hồ sơ học sinh cũ hoặc collection `students` cũ trong quá trình cập nhật.
+
+### Firestore Rules cần cập nhật
+Thêm các hàm/khối dưới đây vào rules hiện tại. Quy tắc này thay thế quyền truy cập cũ của `students/{uid}` và `students/{uid}/attempts/{attemptId}` để cho phép thiết bị đã xác thực mã truy cập đúng hồ sơ ổn định. Giáo viên vẫn được quản lý toàn bộ dữ liệu.
+
+```javascript
+function signedIn() { return request.auth != null; }
+function isTeacher() {
+  return signedIn()
+    && exists(/databases/$(database)/documents/teachers/$(request.auth.uid))
+    && get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.role == 'teacher'
+    && get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.active == true;
+}
+function hasStudentSession(studentId) {
+  let sessionPath = /databases/$(database)/documents/studentSessions/$(request.auth.uid);
+  let sessionData = get(sessionPath).data;
+  let codePath = /databases/$(database)/documents/studentCodes/$(sessionData.codeHash);
+  return signedIn()
+    && exists(sessionPath)
+    && sessionData.studentId == studentId
+    && exists(codePath)
+    && get(codePath).data.active == true
+    && get(codePath).data.studentId == studentId;
+}
+match /studentCodes/{codeHash} {
+  allow get: if signedIn();
+  allow list: if isTeacher();
+  allow create, update, delete: if isTeacher();
+}
+match /studentSessions/{authUid} {
+  allow read: if signedIn() && request.auth.uid == authUid || isTeacher();
+  allow create, update: if signedIn() && request.auth.uid == authUid
+    && exists(/databases/$(database)/documents/studentCodes/$(request.resource.data.codeHash))
+    && get(/databases/$(database)/documents/studentCodes/$(request.resource.data.codeHash)).data.active == true
+    && get(/databases/$(database)/documents/studentCodes/$(request.resource.data.codeHash)).data.studentId == request.resource.data.studentId;
+  allow delete: if isTeacher();
+}
+match /students/{studentId} {
+  allow create, read, update: if isTeacher() || hasStudentSession(studentId);
+  allow delete: if isTeacher();
+  match /attempts/{attemptId} {
+    allow create, read, update: if isTeacher() || hasStudentSession(studentId);
+    allow delete: if isTeacher();
+  }
+}
+match /deletedStudentIdentities/{studentId} {
+  allow read: if signedIn();
+  allow create, update, delete: if isTeacher();
+}
+```
+**Lưu ý:** giữ nguyên các rule `teachers/{uid}` chỉ cho chủ tài khoản đọc và cấm client tự tạo quyền giáo viên. Nếu rules dự án có các collection khác, không xóa chúng; hợp nhất các khối trên vào rules hiện tại rồi Publish. Không công khai quyền `list` của `studentCodes`.
+
+### Đồng bộ ngoại tuyến
+- Khi học sinh đã xác thực mã trên thiết bị, tiến trình tiếp tục được lưu vào `localStorage`.
+- Nếu lưu lên Firestore thất bại, website giữ tiến trình cục bộ và tự thử đồng bộ lại khi trình duyệt có mạng.
+- Lần xác thực mã trên thiết bị mới cần có mạng để tải mã/hồ sơ từ Firebase; thiết bị đã xác thực trước đó có thể dùng bản xác thực đã cache để tiếp tục ngoại tuyến.
